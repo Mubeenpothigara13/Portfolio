@@ -1,46 +1,42 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter Tight", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["Inter Tight", "ui-sans-serif", "sans-serif"],
-        serif: ["Instrument Serif", "ui-serif", "Georgia", "serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "Inter", "ui-sans-serif", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
+      // Every colour is a CSS variable, so one class works in both themes (see index.css).
       colors: {
-        ink: "#0a0a0b",
-        panel: "#121214",
-        bone: "#ecebe6",
-        mute: "#8b8a86",
-        accent: "#c9f158",
+        bg: v("bg"),
+        surface: v("surface"),
+        raised: v("raised"),
+        line: v("line"),
+        heading: v("heading"),
+        body: v("body"),
+        muted: v("muted"),
+        accent: v("accent"),
+        accent2: v("accent2"),
       },
-      letterSpacing: {
-        tightest: "-0.06em",
-      },
+      maxWidth: { site: "1200px" },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "marquee-rev": {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0)" },
-        },
-        eq: {
-          "0%, 100%": { transform: "scaleY(0.3)" },
-          "50%": { transform: "scaleY(1)" },
-        },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        spin: { to: { transform: "rotate(360deg)" } },
+        eq: { "0%,100%": { transform: "scaleY(0.35)" }, "50%": { transform: "scaleY(1)" } },
       },
       animation: {
-        marquee: "marquee 40s linear infinite",
-        "marquee-rev": "marquee-rev 40s linear infinite",
+        marquee: "marquee 35s linear infinite",
+        float: "float 6s ease-in-out infinite",
+        "spin-slow": "spin 6s linear infinite",
         eq: "eq 1.1s ease-in-out infinite",
       },
     },
   },
   plugins: [],
-}
+};

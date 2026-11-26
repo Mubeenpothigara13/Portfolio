@@ -25,3 +25,10 @@ dist-ssr
 
 # Local Netlify folder
 .netlify
+
+# Local env (EmailJS keys)
+.env
+.env.local
+
+# Local backup of the previous design (also in git history)
+_old-design

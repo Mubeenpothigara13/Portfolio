@@ -1,54 +1,40 @@
-import { useEffect, useState } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Loader from "./components/Loader";
-import CustomCursor from "./components/CustomCursor";
-import ScrollProgress from "./components/ScrollProgress";
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import Journey from "./components/Journey";
-import Contact from "./components/Contact";
-import Footer from "./Footer";
-import { initSmoothScroll, scrollToSection, startScroll, stopScroll } from "./lib/scroll";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
+import ScrollTopButton, { ScrollProgress } from "./components/layout/ScrollTopButton";
+import { About, Blog, BlogPost, Contact, Experience, Home, NotFound, Projects, Skills } from "./pages";
 
-function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => initSmoothScroll(), []);
-
-  useEffect(() => {
-    if (loading) {
-      stopScroll();
-      return;
-    }
-    startScroll();
-    // Layout settles after the loader and web fonts, so re-measure pinned sections.
-    ScrollTrigger.refresh();
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    const hash = window.location.hash.replace("#", "");
-    if (hash) setTimeout(() => scrollToSection(hash, 0, "auto"), 100);
-  }, [loading]);
+export default function App() {
+  const location = useLocation();
 
   return (
-    <div className="relative bg-ink text-bone">
-      {loading && <Loader onDone={() => setLoading(false)} />}
-      <div className="grain" aria-hidden />
-      <CustomCursor />
+    <div className="relative min-h-screen overflow-x-clip">
       <ScrollProgress />
       <Header />
-      <main className="overflow-x-clip">
-        <Hero ready={!loading} />
-        <About />
-        <Projects />
-        <Skills />
-        <Journey />
-        <Contact />
-      </main>
+      <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}>
+        <motion.main
+          key={location.pathname}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/experience" element={<Experience />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </motion.main>
+      </AnimatePresence>
       <Footer />
+      <ScrollTopButton />
     </div>
   );
 }
-
-export default App;
